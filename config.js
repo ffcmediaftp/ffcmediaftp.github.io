@@ -1,0 +1,1 @@
+export const config = {"apiKey":"AIzaSyBw6gf97osc-Bs-XnNCgF-AFBsoJfU_Xxo","appId":"1:202441095287:web:78ee9158ff4259cc162e72","authDomain":"ffc-photo-desk.firebaseapp.com","projectId":"ffc-photo-desk","databaseURL":"https://ffc-photo-desk-default-rtdb.firebaseio.com"};
