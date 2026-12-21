@@ -1,0 +1,25 @@
+const paths={
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ settings:'<path d="m9.5 3 .6-1h3.8l.6 2.5 2 .9 2.3-1.2 2.6 2.8-1.2 2.1.8 1.9 2 .6v2.3l-2.3.8-.8 2 1 1.9-2.6 2.5-2.2-1-1.8.8-.5 2H10l-.6-2.2-2-.9-2.1 1.1-2.7-2.6 1.1-2.1-.8-1.9-1.8-.6v-3.4l2.1-.6.9-2-1-2 2.5-2.5 2 1 1.8-.7Z" transform="translate(.4 .5) scale(.96)"/><circle cx="12" cy="12" r="3.4"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 0 1 6 .4c0 2.2-3 2.4-3 4.2M12 17h.01"/>',
+ folder:'<path d="M2 7V5a1.8 1.8 0 0 1 2-2h6l2 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm7 6h6m-3-3v6"/>',
+ camera:'<path d="M8 5 6.5 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2.5L16 5a1 1 0 0 0-1-.5H9A1 1 0 0 0 8 5Z"/><circle cx="12" cy="13" r="4"/><path d="M19 10h.01"/>',
+ sound:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM15 8a6 6 0 0 1 0 8m3.5-11a10 10 0 0 1 0 14"/>',
+ quiet:'<path d="M11 4 5.5 9H2v6h3.5l5.5 5ZM16 10l5 5m0-5-5 5"/>',
+ pulse:'<path d="M2 12h5l3-9 5 18 3-9h4"/>',
+ disk:'<rect x="2.5" y="12" width="19" height="8" rx="2.5"/><path d="M2.7 14 5 5q.5-1 2-1h10q1.5 0 2 1l2.3 9M16 16h.1m2 0h.1"/>',
+ scan:'<path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ right:'<path d="m9 6 6 6-6 6"/>',
+ lock:'<rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>',
+ x:'<path d="m6 6 12 12M6 18 18 6"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M4 18l4-4 3 3 2-2 7 6"/><circle cx="9" cy="9" r="1.1"/>',
+ demo:'<path d="M9 3h6m-5 0v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3M8 14h8"/>',
+ pause:'<path d="M8 5v14m8-14v14" stroke-width="3"/>',
+ play:'<path d="M6 4v16l13-8Z"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>',
+ bell:'<path d="M6 9a6 6 0 1 1 12 0q0 6 3 8H3q3-2 3-8m4 11a2.5 2.5 0 0 0 4 0"/>'
+};
+export const icon=(key,n=18)=>'<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[key]+'</svg>';

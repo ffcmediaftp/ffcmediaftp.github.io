@@ -1,32 +1,61 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="dark">
-  <meta http-equiv="refresh" content="0; url=https://ffc-photo-desk.snugebony.chatgpt.site/">
-  <link rel="canonical" href="https://ffc-photo-desk.snugebony.chatgpt.site/">
-  <title>Opening FFC Photo Desk</title>
-  <style>
-    * { box-sizing: border-box }
-    body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 1.5rem; background: #101315; color: #f8f9f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
-    main { width: min(100%, 27rem); border-top: 2px solid #bffb80; padding: 1.6rem 0 }
-    .brand { font-size: .78rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: #bffb80 }
-    h1 { font-size: clamp(2.1rem,8vw,3rem); line-height: 1.05; margin: 1.5rem 0 1rem; letter-spacing: -.045em }
-    p { color: #c3c9cb; line-height: 1.55; margin: 0 0 1.6rem }
-    a { display: inline-flex; gap: 1.3rem; align-items: center; background: #bffb80; color: #131c0a; font-weight: 650; padding: .95rem 1.25rem; border-radius: .55rem; text-decoration: none }
-    a:hover { background: #d6ffad }
-    a:focus-visible { outline: 3px solid white; outline-offset: 5px }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FFC Photo Desk</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
 </head>
 <body>
-  <main>
-    <div class="brand">FFC Media</div>
-    <h1>Opening Photo Desk</h1>
-    <p>If the dashboard doesn’t open automatically, use the link below.</p>
-    <a href="https://ffc-photo-desk.snugebony.chatgpt.site/">Open Photo Desk <span aria-hidden="true">→</span></a>
-  </main>
-</body>
-</html>
+<header>
+ <div class="wrap bar">
+   <div class="brand"><img src="mark.svg" width="36" height="36" alt=""><b>FFC</b><span>Photo Desk</span></div>
+   <div class="tools">
+     <button id="sound" class="ghost"></button>
+     <button id="prefs" class="iconBtn" title="Settings" aria-label="Settings" data-icon="settings"></button>
+     <button id="help" class="iconBtn" title="How to use Photo Desk" aria-label="How to use Photo Desk" data-icon="help"></button>
+     <div class="clock"><span data-icon="clock"></span><time id="clock"></time></div>
+   </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="heading">
+   <div class="row title"><h1>Transfer monitor</h1><button id="mode"></button></div>
+   <div class="row controls"><button id="pause" class="ghost" hidden></button><button id="connect" class="primary"><span data-icon="folder"></span><span id="connectLabel">Connect folders</span></button></div>
+ </div>
+ <div class="warning" id="warning" role="status" hidden></div>
+ <section class="cards" id="cards" aria-label="Camera folders"></section>
+ <div class="strip">
+   <span class="row"><span data-icon="pulse"></span><span id="combined"></span></span>
+   <span class="row"><span data-icon="disk"></span><span id="capacity"></span></span>
+   <span class="row scan"><span data-icon="scan"></span><span id="lastScan"></span></span>
+ </div>
+ <section class="table" aria-label="Files and alerts">
+  <div class="toolbar">
+   <div class="tabs" role="group" aria-label="Activity views">
+    <button class="tab selected" data-tab="files" aria-pressed="true">Recent files</button>
+    <button class="tab" data-tab="duplicates" aria-pressed="false">Duplicates <span id="dups"></span></button>
+    <button class="tab" data-tab="alerts" aria-pressed="false">Alerts <span id="alerts"></span></button>
+   </div>
+   <div class="filters row">
+    <label class="search"><span data-icon="search"></span><input type="search" autocomplete="off" spellcheck="false" id="search" aria-label="Search files" placeholder="Search files"></label>
+    <label class="select"><select id="camera" aria-label="Filter camera"><option value="all">All cameras</option><option value="0">CAM 3</option><option value="1">CAM 4</option></select><span data-icon="down"></span></label>
+   </div>
+  </div>
+  <div id="tableBody"></div>
+  <div class="pager" id="pager"></div>
+ </section>
+ <footer><span class="row"><span data-icon="lock"></span>Read-only access. Your files stay on this device.</span><button id="info" class="lineBtn">How monitoring works</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" class="iconBtn" aria-label="Close" data-icon="x"></button></div>
+ <div id="dialogContent"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Open this dashboard in desktop Chrome with JavaScript enabled.</noscript>
+</body></html>
