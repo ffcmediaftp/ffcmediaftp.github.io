@@ -58,6 +58,7 @@ function alertLog(cam,text,tone='idle',send=true){
 }
 $('sound').onclick=async()=>{sound=!sound&&await arm();soundLabel();if(sound)ring();msg(sound?'Alert sound on. Keep this tab visible.':'Alert sound is off.')};
 function demoMode(){
+ stopSharing();
  scanId++;clearTimeout(timer);demo=true;paused=false;checking=false;failed=pending=0;
  const now=Date.now();
  channels=[0,1].map(i=>{
@@ -196,7 +197,7 @@ function help(){
  <h3>Understand the numbers</h3><p>Speed estimates positive file growth over roughly 10 seconds. Moving a file, preallocation or delayed scans can affect the reading. Folder size includes existing RAWs. It does not measure free space on the drive.</p>
  <h3>Inactivity alerts</h3><p>Each camera arms after its first new activity. A pause in shooting can trigger an alert. Verify FTP sessions in FileZilla. Chrome can delay scans in hidden tabs or during sleep.</p>
  <h3>Duplicate checks</h3><p>After 10 seconds without a change, same-size RAWs are screened by a small sample and matches are compared byte for byte. Interrupted uploads may look stable. Confirm completion separately.</p>
- <h3>Privacy and access</h3><p>Photos, filenames and folder handles stay in this tab's memory. No file writes, uploads or FTP credentials. Remove folders in Manage folders to stop reading them. Reloading starts a new demo. Manage saved permissions through Chrome’s site settings.</p>
+ <h3>Privacy and access</h3><p>The local monitor reads files without modifying them. Sharing is off by default. A signed-in host can share small previews of new photos and camera activity with approved viewers. RAW files, filenames and FTP credentials are never uploaded. Remove folders in Manage folders to stop reading them. Reloading starts a new demo. Manage saved permissions through Chrome’s site settings.</p>
  <div class="btns"><button class="primary" id="helpDone">Got it</button></div>`);
  $('helpDone').onclick=()=>$dialog.close()
 }
@@ -292,6 +293,7 @@ function setup(){
  $('cancel').onclick=()=>$dialog.close();pairs()
 }
 function activate(dirs){
+ stopSharing();
  scanId++;clearTimeout(timer);demo=false;paused=false;events=[];failed=pending=0;checking=false;
  channels=dirs.map((d,i)=>channel(i,d));resetView();refresh();
  if(actual())poll(scanId)
@@ -335,7 +337,7 @@ async function poll(id,reset=false){
 }
 $('pause').onclick=()=>{
  if(!actual())return;
- paused=!paused;scanId++;checking=false;clearTimeout(timer);
+ stopSharing();paused=!paused;scanId++;checking=false;clearTimeout(timer);
  if(!paused)poll(scanId,true);refresh()
 };
 $('mode').onclick=()=>demo?sampleDialog():actual()?setup():demoMode();
@@ -350,5 +352,7 @@ function tick(){
  const t=Date.now();$('clock').textContent=time(t);
  if(actual()&&!paused&&channels.some(c=>c.dir&&c.lastScan&&t-c.lastScan>15000)&&!$('warning').textContent.includes('delayed'))refresh()
 }
+import {install} from './team.js';
+const stopSharing=install(()=>({active:actual()&&!paused,id:scanId,channels,files,events,groups}));
 soundLabel();tick();setInterval(tick,1000);demoMode();
 

@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>FFC Photo Desk</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=teams1">
+<script type="module" src="app.js?v=teams1"></script>
 </head>
 <body>
 <header>
  <div class="wrap bar">
    <div class="brand"><img src="mark.svg" width="36" height="36" alt=""><b>FFC</b><span>Photo Desk</span></div>
-   <div class="tools">
+   <button id="teamButton" class="outline">Team login</button><div class="tools">
      <button id="sound" class="ghost"></button>
      <button id="prefs" class="iconBtn" title="Settings" aria-label="Settings" data-icon="settings"></button>
      <button id="help" class="iconBtn" title="How to use Photo Desk" aria-label="How to use Photo Desk" data-icon="help"></button>
@@ -23,7 +23,23 @@
    </div>
  </div>
 </header>
-<main class="wrap">
+<section class="wrap" id="viewing" hidden>
+<h1>Live photo desk</h1><p id="remoteState" role="status">Waiting for the editing Mac</p>
+<div id="remote"></div></section>
+<dialog id="teamWindow" aria-labelledby="teamTitle">
+<div class="dialogHead"><h2 id="teamTitle">Team access</h2><button class="outline" id="closeLive">Close</button></div>
+<section class="teamBody">
+<form id="credentials">
+<label>Email<input required name="email" autocomplete="username" type="email"></label>
+<label>Password<input required type="password" name="password" autocomplete="current-password"></label>
+<button class="primary">Sign in</button>
+</form>
+<p id="teamNote" role="status">Use your approved team login to see live photos and camera activity.</p>
+<div id="startLive" hidden><p>Only share photos cleared for the team. Starting replaces the current session. Approved viewers can see and save the latest preview from each camera. New previews and activity go to Firebase. RAW originals stay on this Mac.</p><button class="primary">Start sharing previews</button></div>
+<button class="outline" id="watchLive" hidden>Watch live on this device</button><button class="primary" id="endLive" hidden>Stop sharing</button>
+<button class="outline" id="logout" hidden>Sign out</button>
+</section></dialog>
+<main class="wrap" id="local">
  <div class="heading">
    <div class="row title"><h1>Transfer monitor</h1><button id="mode"></button></div>
    <div class="row controls"><button id="pause" class="ghost" hidden></button><button id="connect" class="primary"><span data-icon="folder"></span><span id="connectLabel">Connect folders</span></button></div>
@@ -50,7 +66,7 @@
   <div id="tableBody"></div>
   <div class="pager" id="pager"></div>
  </section>
- <footer><span class="row"><span data-icon="lock"></span>Read-only access. Your files stay on this device.</span><button id="info" class="lineBtn">How monitoring works</button></footer>
+ <footer><span class="row"><span data-icon="lock"></span>Read-only access. RAW originals stay on this device.</span><button id="info" class="lineBtn">How monitoring works</button></footer>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
  <div class="dialogHead"><h2 id="dialogTitle"></h2><button id="close" class="iconBtn" aria-label="Close" data-icon="x"></button></div>

@@ -146,3 +146,12 @@ dialog .dest.blue{border-color:var(--blue)}
 @media(min-width:696px){.row.title{gap:15px}.row.camId{gap:12px}.row.controls{gap:10px}}
 .entry,.tab,.strip,.clock{font-variant-numeric:tabular-nums}
 @media(max-width:400px){.brand b{margin-right:4px}.row.title{gap:4px}.brand{font-size:1.04rem}.filters .select select{padding-left:8px}.strip{justify-content:flex-start}}
+#teamButton{margin-left:auto;margin-right:12px;color:var(--mint)}
+.teamBody{padding:22px}.teamBody input{display:block;width:100%;padding:12px;background:var(--bg);border-radius:8px;border:1px solid var(--line);margin:6px 0 18px}
+.teamBody p,#remoteState,#remote p{line-height:1.55;color:var(--muted);margin:14px 0}.teamBody button{margin:4px 8px 6px 0}
+#viewing{padding:30px 0}
+#remote{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+#remote article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+#remote img{width:100%;max-height:65vh;object-fit:contain;background:var(--bg);border-radius:10px;display:block;margin:12px 0}
+#remote small{color:var(--muted)}#remote>p{grid-column:1/-1;color:var(--amber)}
+@media(max-width:600px){.bar{flex-wrap:wrap;padding:10px 0;gap:8px}.tools{margin-left:auto}#teamButton{margin-right:0}}
