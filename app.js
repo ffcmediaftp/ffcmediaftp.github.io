@@ -352,7 +352,7 @@ function tick(){
  const t=Date.now();$('clock').textContent=time(t);
  if(actual()&&!paused&&channels.some(c=>c.dir&&c.lastScan&&t-c.lastScan>15000)&&!$('warning').textContent.includes('delayed'))refresh()
 }
-import {install} from './team.js';
+import {install} from './team.js?v=roles2';
 const stopSharing=install(()=>({active:actual()&&!paused,id:scanId,channels,files,events,groups}));
 soundLabel();tick();setInterval(tick,1000);demoMode();
 

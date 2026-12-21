@@ -35,7 +35,7 @@ function stop(){
 }
 async function logout(reason='Signed out'){
  stop();stopRole?.();stopLive?.();stopRole=stopLive=null;me=null;hidePhotos();updateScreen();
- if(auth)await access.signOut(auth);
+ credentials.reset();chooseRole();if(auth)await access.signOut(auth);
  note(reason);
 }
 function draw(value){
@@ -63,22 +63,37 @@ function draw(value){
 }
 setInterval(()=>{if(!el('viewing').hidden&&stamp&&Date.now()-stamp>25000)draw(null)},2000);
 function failed(){logout('Access unavailable. Check your approval or network.').catch(()=>{})}
+const accounts=Object.freeze({viewer:'view-ffcdesk-3c75@example.com',host:'desk-ffcdesk-871b@example.com'});
+const credentials=el('credentials');
+const picker=credentials.querySelector('fieldset');
+function chooseRole(){
+ const host=credentials.elements.access.value==='host';
+ el('pass').value='';
+ el('passLabel').textContent=host?'Host password':'Viewer password';
+ el('roleHelp').textContent=host?'Connect camera folders and control sharing on the editing Mac.':'Watch live previews and camera activity.';
+ if(api)note('');
+}
+picker.onchange=chooseRole;
+pop.addEventListener('close',()=>{el('pass').value=''});
 el('credentials').onsubmit=async e=>{
- e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button');
+ e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button[type=submit]');
+ const target=form.elements.access.value;
+ if(!Object.hasOwn(accounts,target)||btn.disabled)return;
+ picker.disabled=true;
  btn.disabled=true;note('Checking access…');
  try{
-  await init();const user=(await access.signInWithEmailAndPassword(auth,form.elements.email.value.trim(),form.elements.password.value)).user;
-  form.reset();
+  await init();const user=(await access.signInWithEmailAndPassword(auth,accounts[target],form.elements.password.value)).user;
+  el('pass').value='';
   stopRole=api.onValue(api.ref(backend,'members/'+user.uid),s=>{
     const permission=s.val();
-    if(!['host','viewer'].includes(permission)||me&&me!==permission){failed();return}
+    if(permission!==target||me&&me!==permission){failed();return}
     if(me)return;
     me=permission;updateScreen();
     if(me==='viewer'){
      pop.close();draw(null);stopLive=api.onValue(hub,s=>draw(s.val()),failed)
     }else note('Host signed in. Connect folders before starting a live session.')
   },failed)
- }catch{note(config?'Sign-in failed. Check your login and network.':'Team setup pending.')}finally{btn.disabled=false}
+ }catch{note(config?'Sign-in failed. Check the role, password and connection.':'Team setup pending.')}finally{el('pass').value='';picker.disabled=false;btn.disabled=false}
 };
 el('watchLive').onclick=()=>{
  if(me!=='host'||sharing)return;
@@ -92,7 +107,7 @@ banner.onclick=async()=>{
  if(!api){
   const button=el('credentials').querySelector('button');
   button.disabled=true;note('Connecting to team sign-in…');
-  try{await init();button.disabled=false;note('Sign in with your approved team account.')}
+  try{await init();button.disabled=false;note('')}
   catch{note('Cannot connect to team sign-in. Check your network and reopen Team login.')}
  }
 };

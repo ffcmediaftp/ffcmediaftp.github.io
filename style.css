@@ -155,3 +155,12 @@ dialog .dest.blue{border-color:var(--blue)}
 #remote img{width:100%;max-height:65vh;object-fit:contain;background:var(--bg);border-radius:10px;display:block;margin:12px 0}
 #remote small{color:var(--muted)}#remote>p{grid-column:1/-1;color:var(--amber)}
 @media(max-width:600px){.bar{flex-wrap:wrap;padding:10px 0;gap:8px}.tools{margin-left:auto}#teamButton{margin-right:0}}
+
+.accessPicker{position:relative;display:flex;gap:4px;margin:0;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:4px;min-width:0}
+.accessPicker legend,.accessPicker label input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;margin:0;padding:0;border:0}
+.accessPicker label{flex:1;cursor:pointer}
+.accessPicker span{display:block;text-align:center;padding:11px;border-radius:8px;color:var(--muted);font-weight:600}
+.accessPicker input:checked+span{background:var(--raised);color:var(--mint)}
+.accessPicker input:focus-visible+span{outline:2px solid var(--mint)}
+#credentials button{width:100%;margin:0}#teamNote:empty{display:none}
+#roleHelp{font-size:.94rem;min-height:3em}#passLabel{font-weight:600}

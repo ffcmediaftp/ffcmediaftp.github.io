@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <title>FFC Photo Desk</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=teams1">
-<script type="module" src="app.js?v=teams1"></script>
+<link rel="stylesheet" href="style.css?v=roles2">
+<script type="module" src="app.js?v=roles2"></script>
 </head>
 <body>
 <header>
@@ -30,11 +30,16 @@
 <div class="dialogHead"><h2 id="teamTitle">Team access</h2><button class="outline" id="closeLive">Close</button></div>
 <section class="teamBody">
 <form id="credentials">
-<label>Email<input required name="email" autocomplete="username" type="email"></label>
-<label>Password<input required type="password" name="password" autocomplete="current-password"></label>
-<button class="primary">Sign in</button>
+<fieldset class="accessPicker">
+<legend>Choose your role</legend>
+<label><input type="radio" name="access" value="viewer" checked><span>Viewer</span></label>
+<label><input type="radio" name="access" value="host"><span>Host</span></label>
+</fieldset>
+<p id="roleHelp">Watch live previews and camera activity.</p>
+<label for="pass" id="passLabel">Viewer password</label><input id="pass" required type="password" name="password" autocomplete="current-password" aria-describedby="roleHelp" maxlength="4096">
+<button class="primary" type="submit">Sign in</button>
 </form>
-<p id="teamNote" role="status">Use your approved team login to see live photos and camera activity.</p>
+<p id="teamNote" role="status">Choose Viewer on your phone or Host on the editing Mac.</p>
 <div id="startLive" hidden><p>Only share photos cleared for the team. Starting replaces the current session. Approved viewers can see and save the latest preview from each camera. New previews and activity go to Firebase. RAW originals stay on this Mac.</p><button class="primary">Start sharing previews</button></div>
 <button class="outline" id="watchLive" hidden>Watch live on this device</button><button class="primary" id="endLive" hidden>Stop sharing</button>
 <button class="outline" id="logout" hidden>Sign out</button>
